@@ -30,7 +30,7 @@ public class ChargingBillingService {
         notNull(sessions);
 
         // Ladevorgänge, die kürzer als 2 Minuten dauern, werden verworfen: Sie kosten nichts und zählen nicht zur Energie.
-        var validStations = sessions.stream().filter(ChargingSession::isLonger).toList();
+//        var validStations = sessions.stream().filter(ChargingSession::isLonger).toList();
 
         // Gibt es eine Station mit der angegebenen Id nicht – als Parameter oder in einem Ladevorgang –, wirft der
         //    Service eine UnknownStationException.
@@ -46,7 +46,8 @@ public class ChargingBillingService {
 //            throw new IllegalArgumentException(); // TODO: UnknownStationException
 //        }
 
-        return validStations.stream()
+        return sessions.stream()
+                .filter(ChargingSession::isLonger)
                 .map(s -> new SessionStationPair(s, findStationById(s.stationId()).orElseThrow(() -> new IllegalArgumentException())))
                 .map(s -> s.station.pricePerHour() * s.session.duration() + s.session.costPerHours())
                 .reduce(0L, (a, b) -> a + b);
