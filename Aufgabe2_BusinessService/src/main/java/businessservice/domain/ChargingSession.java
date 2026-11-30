@@ -22,4 +22,16 @@ public record ChargingSession(String stationId, String vehicle, LocalDateTime st
         return duration() >= 2;
     }
 
+    public int costPerHours() {
+        var duration = duration();
+        if (duration < 240) {
+            return 0;
+        } else {
+//        Wer länger als 240 Minuten an der Station steht, zahlt eine Blockiergebühr: 10 Cent pro angefangener Minute danach, höchstens 12 € pro Ladevorgang.
+//        Der Preis eines Ladevorgangs ist Energiepreis plus Blockiergebühr. Alle Beträge in Cent.
+            var remainingMinutes = (int)(240 - duration);
+            return Math.min(120, remainingMinutes * 10);
+        }
+    }
+
 }
