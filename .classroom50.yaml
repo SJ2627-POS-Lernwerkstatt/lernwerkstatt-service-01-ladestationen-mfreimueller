@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "lernwerkstatt"
+assignment: "service-01-ladestationen"
+owner:
+  username: "mfreimueller"
+  id: 141167122
+  accepted_at: "2026-11-30T10:27:41Z"
+source:
+  owner: "SJ2627-POS-Lernwerkstatt"
+  owner_id: 347041315
+  repo: "vorlage-service-01-ladestationen"
+  branch: "main"
