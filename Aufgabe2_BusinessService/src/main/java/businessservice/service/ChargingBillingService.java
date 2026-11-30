@@ -49,8 +49,8 @@ public class ChargingBillingService {
         return sessions.stream()
                 .filter(ChargingSession::isLonger)
                 .map(s -> new SessionStationPair(s, findStationById(s.stationId()).orElseThrow(() -> new IllegalArgumentException())))
-                .map(s -> s.station.pricePerHour() * s.session.duration() + s.session.costPerHours())
-                .reduce(0L, (a, b) -> a + b);
+                .map(s -> s.session.calculateCostsForStation(s.station))
+                .reduce(0L, Long::sum);
     }
 
     private Optional<ChargingStation> findStationById(String id) {
@@ -58,6 +58,7 @@ public class ChargingBillingService {
     }
 
     public Long energyWhForStation(List<ChargingSession> sessions, String stationId) {
+        // TODO: this method is probably too much for the actual exam
         throw new UnsupportedOperationException();
     }
 

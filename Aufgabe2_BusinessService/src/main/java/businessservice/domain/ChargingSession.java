@@ -22,7 +22,14 @@ public record ChargingSession(String stationId, String vehicle, LocalDateTime st
         return duration() >= 2;
     }
 
-    public int costPerHours() {
+    public long calculateCostsForStation(ChargingStation station) {
+        notNull(station);
+
+        return station.pricePerHour() * duration() + costPerHours();
+    }
+
+    // private, because this info isn't necessary for outside callers
+    private int costPerHours() {
         var duration = duration();
         if (duration < 240) {
             return 0;
